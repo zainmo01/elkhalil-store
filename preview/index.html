@@ -580,6 +580,7 @@ function addToCart(i){
   const line = cart.find(r=>r.i===i);
   if(line) line.q += state.qty; else cart.push({i, q:state.qty});
   state.qty = 1; syncBadge();
+  const qv = document.getElementById('qv'); if (qv) qv.textContent = state.qty;
 }
 function qtyChange(i,d){
   const line = cart.find(r=>r.i===i); if(!line) return;
