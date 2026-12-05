@@ -11,6 +11,7 @@ import '@fontsource/tajawal/latin-500.css';
 import '@fontsource/tajawal/latin-700.css';
 import '@fontsource/tajawal/latin-800.css';
 import './style.css';
+import './theme.css';
 
 Promise.all([loadCatalog(), import('./App')]).then(([, mod]) => {
     const App = mod.App;
