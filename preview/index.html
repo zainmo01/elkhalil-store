@@ -38,7 +38,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{
-  background:var(--cream);color:var(--ink);
+  background:var(--cream);color:var(--ink);touch-action:manipulation;
   font-family:Tajawal,"Segoe UI",system-ui,sans-serif;
   font-size:14px;line-height:1.5;
   padding-bottom:104px;
@@ -59,6 +59,13 @@ svg{display:block}
 }
 .demo b{color:var(--gold-deep);font-weight:800}
 .demo i{width:6px;height:6px;border-radius:50%;background:var(--gold-deep);display:block}
+
+/* ---------- sticky top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(245,240,227,.96);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);transition:box-shadow .18s ease}
+.topbar.stuck{box-shadow:0 6px 18px rgba(17,32,26,.07)}
+.topbar .hdr{padding:13px 0 11px}
+.view{will-change:transform,opacity}
+.icb .cnt{position:absolute;top:-3px;left:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--gold);color:#2A2210;font-size:9.5px;font-weight:800;display:none;place-items:center;border:2px solid var(--cream)}
 
 /* ---------- header ---------- */
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px}
@@ -304,7 +311,9 @@ svg{display:block}
 </head>
 <body>
 <div class="demo"><i></i>معاينة تصميم فقط — كل المنتجات والأسعار <b>بيانات تجريبية</b></div>
-<div id="app"></div>
+<div class="topbar" id="topbar"><div class="wrap" id="topbar-in"></div></div>
+<main id="view" class="view"></main>
+<nav class="dock" id="dock"></nav>
 
 <script>
 const I = {
@@ -359,23 +368,22 @@ const money = n => n.toLocaleString('en-US');
 const catName = c => CATS[c];
 const state = {cat:0, qty:1};
 
-function header(){
-  const n = cart.reduce((a,b)=>a+b.q,0);
-  return `<div class="wrap"><header class="hdr">
+function headerHtml(){
+  return `<header class="hdr">
     <a class="brand" href="#/">
       <span class="mark"><img src="./assets/img/logo.webp" alt="لوجو صيدلية الخليل"></span>
       <span class="brand-t"><b>الخليل</b><span class="sep">|</span><i>El Khalil</i></span>
     </a>
     <div class="hdr-act">
       <button class="icb" aria-label="الإشعارات">${svg('bell')}<span class="dot"></span></button>
-      <a class="icb" href="#/cart" aria-label="السلة">${svg('cart')}</a>
+      <a class="icb" href="#/cart" aria-label="السلة">${svg('cart')}<span class="cnt" id="cartN"></span></a>
       <button class="pill gold">دخول</button>
     </div>
-  </header></div>`;
+  </header>`;
 }
-function dock(active){
+function dockHtml(){
   const items = [['#/','home','الرئيسية'],['#/shop','grid','المتجر'],['#/rx','rx','الروشتة'],['#/cart','cart','السلة'],['#/me','user','حسابي']];
-  return `<nav class="dock">${items.map(([h,ic,l])=>`<a href="${h}" class="${active===ic?'on':''}">${svg(ic)}${l}</a>`).join('')}</nav>`;
+  return items.map(([h,ic,l])=>`<a href="${h}" data-r="${ic}">${svg(ic)}${l}</a>`).join('');
 }
 function card(p, idx){
   const off = p.off ? ' is-off' : '';
@@ -398,7 +406,7 @@ function card(p, idx){
 
 function home(){
   const best = [0,3,5,2,6];
-  return header() + `<div class="wrap">
+  return `
     <div class="strip">
       <span class="si">${svg('truck')}</span>
       <span>توصيل مجاني على كل طلب · خلال 24 ساعة</span>
@@ -444,12 +452,12 @@ function home(){
     <div class="grid">${[1,4,7,11].map(k=>card(P[k],k)).join('')}</div>
 
     <div class="foot">صيدلية الخليل · الجيزة<br>معاينة تصميم — البيانات تجريبية</div>
-  </div>` + dock('home');
+`;
 }
 
 function shop(){
   const list = P.map((p,i)=>i).filter(i => state.cat===0 || P[i].c===state.cat-1);
-  return header() + `<div class="wrap">
+  return `
     <div class="page-h"><h1>المتجر</h1><span>${list.length} منتج</span></div>
     <div class="search">${svg('search')} ابحث عن دواء أو منتج أو ماركة...</div>
     <div class="tabs">
@@ -459,13 +467,13 @@ function shop(){
     <div style="height:14px"></div>
     <div class="grid">${list.map(i=>card(P[i],i)).join('')}</div>
     <div class="foot">الأسعار تشمل ض.ق.م · معاينة تصميم ببيانات تجريبية</div>
-  </div>` + dock('grid');
+`;
 }
 
 function product(id){
   const p = P[id];
   const disc = p.was ? `<span class="tag gold">خصم ${Math.round((1-p.p/p.was)*100)}%</span>` : '';
-  return header() + `<div class="wrap">
+  return `
     <div class="pdp-top">
       <a class="icb" href="#/shop" aria-label="رجوع">${svg('chevL')}</a>
       <button class="icb" aria-label="مشاركة">${svg('share')}</button>
@@ -506,7 +514,7 @@ function product(id){
     <div class="sec"><h2>منتجات مشابهة</h2><a href="#/shop">الكل ${svg('chev')}</a></div>
     <div class="rail">${[2,4,7,11].map(k=>card(P[k],k)).join('')}</div>
     <div class="foot">صيدلية الخليل · معاينة تصميم</div>
-  </div>` + dock('grid');
+`;
 }
 
 function cartPage(){
@@ -527,7 +535,7 @@ function cartPage(){
   }).join('');
   const sub = cart.reduce((a,r)=>a+P[r.i].p*r.q,0);
   const count = cart.reduce((a,r)=>a+r.q,0);
-  return header() + `<div class="wrap">
+  return `
     <div class="page-h"><h1>السلة</h1><span>${count} منتجات</span></div>
     <div style="height:14px"></div>
     <div class="cgrid">
@@ -550,11 +558,11 @@ function cartPage(){
       </div>
     </div>
     <div class="foot">صيدلية الخليل · الجيزة</div>
-  </div>` + dock('cart');
+`;
 }
 
 function rxPage(){
-  return header() + `<div class="wrap">
+  return `
     <div class="page-h"><h1>الروشتة</h1><span>مراجعة صيدلي</span></div>
     <div style="height:14px"></div>
     <div class="card" style="padding:26px;text-align:center">
@@ -564,32 +572,56 @@ function rxPage(){
       <button class="pill gold lg" style="margin-top:14px;width:100%">ارفع صورة</button>
     </div>
     <div class="mocknote">معاينة تصميم — البيانات تجريبية</div>
-  </div>` + dock('rx');
+`;
 }
 
 function addToCart(i){
   const p = P[i]; if(p.off) return;
   const line = cart.find(r=>r.i===i);
   if(line) line.q += state.qty; else cart.push({i, q:state.qty});
-  state.qty = 1; render();
+  state.qty = 1; syncBadge();
 }
 function qtyChange(i,d){
   const line = cart.find(r=>r.i===i); if(!line) return;
-  line.q += d; if(line.q<=0) cart.splice(cart.indexOf(line),1); render();
+  line.q += d; if(line.q<=0) cart.splice(cart.indexOf(line),1); holdScroll = true; render();
 }
 function bump(d){ state.qty = Math.max(1, state.qty+d); const el=document.getElementById('qv'); if(el) el.textContent=state.qty; }
 function setCat(k){ state.cat = k; render(); }
 
+const viewEl = document.getElementById('view');
+const topbarEl = document.getElementById('topbar');
+const dockEl = document.getElementById('dock');
+document.getElementById('topbar-in').innerHTML = headerHtml();
+dockEl.innerHTML = dockHtml();
+
+let holdScroll = false;
+function syncBadge(){
+  const n = cart.reduce((a,b)=>a+b.q,0);
+  const cn = document.getElementById('cartN');
+  if (cn) { cn.textContent = n; cn.style.display = n ? 'grid' : 'none'; }
+}
+function paint(html, route){
+  viewEl.innerHTML = `<div class="wrap">${html}</div>`;
+  dockEl.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === route));
+  syncBadge();
+  if (!holdScroll) window.scrollTo(0,0);
+  holdScroll = false;
+  if (viewEl.animate) { try { viewEl.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:130, easing:'cubic-bezier(.2,.7,.3,1)'}); } catch(e){} }
+}
 function render(){
   const h = location.hash || '#/';
-  const app = document.getElementById('app');
-  if(h.startsWith('#/p/')) app.innerHTML = product(Number(h.slice(4)) || 0);
-  else if(h === '#/shop') app.innerHTML = shop();
-  else if(h === '#/cart') app.innerHTML = cartPage();
-  else if(h === '#/rx') app.innerHTML = rxPage();
-  else app.innerHTML = home();
-  window.scrollTo(0,0);
+  if (h.startsWith('#/p/')) paint(product(Number(h.slice(4)) || 0), 'grid');
+  else if (h === '#/shop') paint(shop(), 'grid');
+  else if (h === '#/cart') paint(cartPage(), 'cart');
+  else if (h === '#/rx') paint(rxPage(), 'rx');
+  else paint(home(), 'home');
 }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+let raf = 0;
+addEventListener('scroll', () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; topbarEl.classList.toggle('stuck', window.scrollY > 6); });
+}, {passive:true});
 window.addEventListener('hashchange', render);
 render();
 </script>
