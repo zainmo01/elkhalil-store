@@ -25,6 +25,7 @@
   --dark:#0E221A;
   --hero-a:#20493A;
   --hero-b:#10291F;
+  --hero-c:#2E6350;
   --gold:#E7C160;
   --gold-soft:#F3E2B4;
   --gold-deep:#A9822A;
@@ -35,6 +36,14 @@
   --r-sm:14px;
   --sh:0 8px 22px rgba(17,32,26,.07);
   --sh-2:0 14px 34px rgba(14,34,26,.22);
+}
+/* Blue variant: hexes lifted from the live store's own CSS (--kh-green: #1668C7,
+   --kh-green-dark: #0B3C73, --kh-green-deep: #0B2545). Only the surfaces swap. */
+body.blue{
+  --dark:#0B2545;
+  --hero-a:#0B3C73;
+  --hero-b:#0B2545;
+  --hero-c:#1668C7;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -53,11 +62,14 @@ svg{display:block}
 
 /* ---------- demo strip ---------- */
 .demo{
-  display:flex;align-items:center;justify-content:center;gap:7px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
   background:var(--cream-2);color:#5F6D62;
   font-size:11px;font-weight:700;letter-spacing:.01em;
-  padding:7px 14px;border-bottom:1px solid rgba(17,32,26,.06);
+  padding:6px 12px;border-bottom:1px solid rgba(17,32,26,.06);
 }
+.demo .themes{display:flex;gap:2px;background:rgba(17,32,26,.07);border-radius:999px;padding:2px}
+.demo .themes button{border:0;background:transparent;color:#5F6D62;font-family:inherit;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer;line-height:1.5}
+.demo .themes button.on{background:var(--ink);color:#F5F0E3}
 .demo b{color:var(--gold-deep);font-weight:800}
 .demo i{width:6px;height:6px;border-radius:50%;background:var(--gold-deep);display:block}
 
@@ -112,7 +124,7 @@ svg{display:block}
 .hero{
   position:relative;overflow:hidden;margin-top:12px;border-radius:var(--r-xl);
   padding:22px;color:#F4EFE1;
-  background:radial-gradient(130% 120% at 88% -10%, #2E6350 0%, var(--hero-a) 42%, var(--hero-b) 100%);
+  background:radial-gradient(130% 120% at 88% -10%, var(--hero-c) 0%, var(--hero-a) 42%, var(--hero-b) 100%);
   box-shadow:var(--sh-2);
 }
 .hero-wm{position:absolute;inset-inline-start:-46px;top:-10px;width:230px;opacity:.09;pointer-events:none}
@@ -252,7 +264,7 @@ svg{display:block}
 .stepper button{width:26px;height:26px;border-radius:50%;border:0;background:var(--white);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .stepper button svg{width:13px;height:13px}
 .stepper b{font-size:12px;font-weight:800;min-width:20px;text-align:center}
-.sum{background:radial-gradient(130% 130% at 85% 0%, #2A5745 0%, var(--hero-a) 45%, var(--hero-b) 100%);border-radius:var(--r-xl);padding:18px;color:#F4EFE1;margin-top:14px;box-shadow:var(--sh-2)}
+.sum{background:radial-gradient(130% 130% at 85% 0%, var(--hero-c) 0%, var(--hero-a) 45%, var(--hero-b) 100%);border-radius:var(--r-xl);padding:18px;color:#F4EFE1;margin-top:14px;box-shadow:var(--sh-2)}
 .sum .srow{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:rgba(255,255,255,.72);padding:5px 0}
 .sum .srow b{color:#F4EFE1;font-weight:800}
 .sum .srow.tot{border-top:1px solid rgba(244,239,225,.16);margin-top:8px;padding-top:12px;color:#F4EFE1;font-size:13px}
@@ -260,6 +272,15 @@ svg{display:block}
 .sum .srow.tot b .cur{font-size:11px;font-weight:700;color:rgba(255,255,255,.72)}
 .sum .pill{width:100%;height:48px;margin-top:14px;font-size:14px}
 .foot{text-align:center;padding:22px 0 6px;color:var(--muted);font-size:10.5px;font-weight:700;line-height:1.9}
+.lrow{display:flex;align-items:center;gap:11px;background:var(--white);border-radius:var(--r-md);padding:13px 14px;box-shadow:var(--sh);margin-bottom:8px;font-size:12.5px;font-weight:700}
+.lrow .li{width:34px;height:34px;border-radius:50%;background:rgba(231,193,96,.22);color:var(--gold-deep);display:grid;place-items:center;flex:0 0 auto}
+.lrow .li svg{width:17px;height:17px}
+.lrow .lc{margin-inline-start:auto;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.lrow .lc svg{width:16px;height:16px}
+.me-head{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.me-head .mark{width:52px;height:52px}
+.me-head b{display:block;font-size:14.5px;font-weight:800}
+.me-head span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
 
 /* ---------- dock ---------- */
 .dock{
@@ -311,7 +332,7 @@ svg{display:block}
 </style>
 </head>
 <body>
-<div class="demo"><i></i>معاينة تصميم فقط — كل المنتجات والأسعار <b>بيانات تجريبية</b></div>
+<div class="demo"><i></i><span>معاينة تصميم · بيانات تجريبية</span><span class="themes"><button type="button" data-t="green" class="on">أخضر</button><button type="button" data-t="blue">أزرق</button></span></div>
 <div class="topbar" id="topbar"><div class="wrap" id="topbar-in"></div></div>
 <main id="view" class="view"></main>
 <nav class="dock" id="dock"></nav>
@@ -576,6 +597,24 @@ function rxPage(){
 `;
 }
 
+function mePage(){
+  const rows = [
+    ['طلباتي', 'rx', '3 طلبات'],
+    ['روشتاتي', 'rx', '1 روشتة'],
+    ['العناوين', 'home', 'الجيزة'],
+    ['الإشعارات', 'bell', '2 جديدة'],
+  ];
+  return `<div class="page-h"><h1>حسابي</h1><span>معاينة</span></div>
+    <div style="height:14px"></div>
+    <div class="me-head">
+      <span class="mark"><img src="./assets/img/logo.webp" alt=""></span>
+      <div><b>أهلاً بيك في الخليل</b><span>سجّل دخولك لمتابعة طلباتك وروشتاتك</span></div>
+    </div>
+    ${rows.map(([t,ic,sub])=>`<div class="lrow"><span class="li">${svg(ic)}</span>${t}<span class="lc">${sub} ${svg('chev')}</span></div>`).join('')}
+    <button class="pill gold lg" style="width:100%;margin-top:6px">تسجيل الدخول</button>
+    <div class="mocknote">معاينة تصميم — البيانات تجريبية</div>`;
+}
+
 function addToCart(i){
   const p = P[i]; if(p.off) return;
   const line = cart.find(r=>r.i===i);
@@ -608,7 +647,21 @@ function paint(html, route){
   syncBadge();
   if (!holdScroll) window.scrollTo(0,0);
   holdScroll = false;
-  if (viewEl.animate) { try { viewEl.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:130, easing:'cubic-bezier(.2,.7,.3,1)'}); } catch(e){} }
+  const from = swipeDir ? `translateX(${swipeDir > 0 ? -30 : 30}px)` : 'translateY(5px)';
+  swipeDir = 0;
+  if (viewEl.animate) { try { viewEl.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}], {duration:150, easing:'cubic-bezier(.2,.7,.3,1)'}); } catch(e){} }
+}
+const TABS = ['#/', '#/shop', '#/rx', '#/cart', '#/me'];
+function tabIndex(){
+  const h = location.hash || '#/';
+  if (h.startsWith('#/p/')) return 1;
+  const i = TABS.indexOf(h);
+  return i < 0 ? 0 : i;
+}
+function goTab(i){
+  if (i < 0 || i >= TABS.length || i === tabIndex()) return;
+  swipeDir = i > tabIndex() ? 1 : -1;
+  location.hash = TABS[i];
 }
 function render(){
   const h = location.hash || '#/';
@@ -616,8 +669,47 @@ function render(){
   else if (h === '#/shop') paint(shop(), 'grid');
   else if (h === '#/cart') paint(cartPage(), 'cart');
   else if (h === '#/rx') paint(rxPage(), 'rx');
+  else if (h === '#/me') paint(mePage(), 'me');
   else paint(home(), 'home');
 }
+
+/* ---- swipe between bottom tabs (never touches vertical scroll or the rails) ---- */
+let swipeDir = 0, tStart = null;
+addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) { tStart = null; return; }
+  const t = e.touches[0];
+  tStart = {
+    x: t.clientX, y: t.clientY,
+    rail: !!e.target.closest('.rail, .rail-x, .tabs, .qty, .stepper'),
+  };
+}, { passive: true });
+addEventListener('touchcancel', () => { tStart = null; }, { passive: true });
+addEventListener('touchend', (e) => {
+  const st = tStart; tStart = null;
+  if (!st || st.rail || !e.changedTouches.length) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - st.x, dy = t.clientY - st.y;
+  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  const i = tabIndex();
+  goTab(dx < 0 ? i + 1 : i - 1);
+}, { passive: true });
+
+/* ---- theme: ?theme=blue deep link + the switch in the demo strip ---- */
+const wantsBlue = new URLSearchParams(location.search).get('theme') === 'blue';
+if (wantsBlue) document.body.classList.add('blue');
+document.querySelectorAll('.themes button').forEach((b) => {
+  b.classList.toggle('on', (b.dataset.t === 'blue') === wantsBlue);
+  b.addEventListener('click', () => {
+    const blue = b.dataset.t === 'blue';
+    document.body.classList.toggle('blue', blue);
+    document.querySelectorAll('.themes button').forEach((x) => x.classList.toggle('on', x === b));
+    try {
+      const u = new URL(location.href);
+      if (blue) u.searchParams.set('theme', 'blue'); else u.searchParams.delete('theme');
+      history.replaceState(null, '', u.href);
+    } catch (err) { /* file:// */ }
+  });
+});
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let raf = 0;
 addEventListener('scroll', () => {
